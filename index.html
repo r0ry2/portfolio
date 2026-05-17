@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rima Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <h2>Rima Bint Amer</h2>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+
+    <div class="top-text">2026</div>
+
+    <h1 class="big-title">PORTFOLIO</h1>
+
+    <div class="character">
+        <img src="images/Information_Technology.png">
+    </div>
+
+    <h3 class="welcome">/WELCOME/</h3>
+
+</section>
+
+<!-- About -->
+<section id="about">
+
+    <div class="about-box">
+
+        <!-- البطاقة -->
+        <div class="card-about" id="card">
+            <img src="images/card.png" class="card-img">
+        </div>
+
+        <!-- المحتوى -->
+        <div class="about-content">
+
+            <h1>About Me</h1>
+
+            <p>
+             About Me
+
+Passionate about web development, visual identity design, and creating modern digital experiences. Skilled in front-end development and creative design, with experience in building responsive websites, user-friendly interfaces, and aesthetic brand visuals using HTML, CSS, JavaScript, Figma, and Adobe Illustrator.
+
+I enjoy combining creativity with technology to create visually engaging and functional projects. Interested in UI/UX design, branding, and visual storytelling, while continuously learning new skills and exploring innovative ideas in both design and development.
+
+            </p>
+
+            <div class="skills">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>Flutter</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Skills -->
+<section id="skills">
+
+    <div class="window">
+
+        <!-- الشريط العلوي -->
+        <div class="window-top">
+
+            <div class="dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <p>My Skills</p>
+
+            <div class="close">×</div>
+
+        </div>
+
+        <!-- المحتوى -->
+        <div class="skills-content">
+
+            <div class="skill-card">HTML</div>
+
+            <div class="skill-card">CSS</div>
+
+            <div class="skill-card">JavaScript</div>
+
+            <div class="skill-card">Flutter</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="projects">
+
+    <div class="portfolio-board">
+
+        <!-- الفولدر -->
+        <div class="main-folder">
+
+            <div class="folder-top"></div>
+
+            <h1>
+                POST
+                <span>folio</span>
+            </h1>
+
+        </div>
+
+        <!-- الصور -->
+        <img src="images/project1.png" class="photo p1">
+        <img src="images/project2.png" class="photo p2">
+        <img src="images/project3.png" class="photo p3">
+
+        <!-- ستيكرات -->
+        <div class="sticker heart">💗</div>
+        <div class="sticker flower">🌸</div>
+
+        <!-- مشبك -->
+        <div class="clip"></div>
+
+    </div>
+
+</section>
+<!-- Contact -->
+<section id="contact">
+    <h2>Contact</h2>
+</section>
+
+</body>
+
+<script>
+const card = document.getElementById("card");
+
+let isDragging = false;
+
+let startX = 0;
+let currentX = 0;
+
+card.addEventListener("mousedown", (e) => {
+
+    isDragging = true;
+
+    startX = e.clientX;
+
+    card.style.transition = "none";
+});
+
+document.addEventListener("mousemove", (e) => {
+
+    if(!isDragging) return;
+
+    currentX = e.clientX - startX;
+
+    // حركة يمين ويسار
+    let rotate = currentX * 0.08;
+
+    card.style.transform =
+    `translateX(${currentX}px) rotate(${rotate}deg)`;
+
+});
+
+document.addEventListener("mouseup", () => {
+
+    if(!isDragging) return;
+
+    isDragging = false;
+
+    // يرجع بسلاسة
+    card.style.transition =
+    "transform 0.8s cubic-bezier(0.22,1,0.36,1)";
+
+    card.style.transform =
+    "translateX(0px) rotate(0deg)";
+});
+</script>
+
+</html>
